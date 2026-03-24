@@ -1,0 +1,77 @@
+/* splash.css - Pure CSS Animation */
+@keyframes logoScale {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.1) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 107, 44, 0.3),
+                0 0 40px rgba(255, 65, 108, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 107, 44, 0.6),
+                0 0 80px rgba(255, 65, 108, 0.4);
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-20px) scale(1);
+  }
+  100% {
+    transform: translateY(-40px) scale(0);
+    opacity: 0;
+  }
+}
+
+.splash-container {
+  position: fixed;
+  inset: 0;
+  background: #1f1f1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOut 0.5s ease-in-out 2.5s forwards;
+}
+
+.logo-wrapper {
+  animation: logoScale 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             glowPulse 2s ease-in-out infinite;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #ff6b2c, #ff416c);
+  border-radius: 50%;
+  animation: particleFloat 1.5s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
